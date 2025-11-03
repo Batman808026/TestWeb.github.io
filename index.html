@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Enumeration – Network VAPT Framework</title>
+  <meta name="description" content="Complete guide to web enumeration, banner grabbing, directory busting, and more.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown.min.css">
+  <style>
+    body {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin:0; background:#f6f8fa;}
+    .container {max-width: 960px; margin:auto; padding:2rem;}
+    header {background:#24292e; color:#fff; padding:1rem 0; text-align:center;}
+    nav {background:#fff; border-bottom:1px solid #e1e4e8; padding:0.5rem 0; position:sticky; top:0; z-index:10;}
+    nav ul {list-style:none; margin:0; padding:0; display:flex; justify-content:center; flex-wrap:wrap;}
+    nav li {margin:0 0.75rem;}
+    nav a {color:#0366d6; text-decoration:none; font-weight:600;}
+    nav a:hover {text-decoration:underline;}
+    .markdown-body {box-sizing:border-box; min-width:200px; max-width:960px; margin:0 auto; padding:2rem; background:#fff; border:1px solid #e1e4e8; border-radius:6px;}
+    footer {text-align:center; padding:2rem 0; font-size:0.9rem; color:#586069;}
+    .toc {background:#f1f8ff; padding:1rem; border-left:4px solid #0366d6; margin-bottom:2rem;}
+    .toc h2 {margin-top:0;}
+    .toc ul {margin:0.5rem 0;}
+    code {background:#f6f8fa; padding:0.2em 0.4em; border-radius:3px;}
+    pre {background:#f6f8fa; padding:1rem; overflow-x:auto; border:1px solid #e1e4e8; border-radius:6px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Network VAPT Framework</h1>
+    <p>Web Enumeration – One-Page Guide</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#banner">Banner Grabbing</a></li>
+      <li><a href="#mapping">Network Mapping</a></li>
+      <li><a href="#os">OS Fingerprinting</a></li>
+      <li><a href="#service">Service Enum</a></li>
+      <li><a href="#enum">Enumeration</a></li>
+      <li><a href="#vuln">Vuln ID</a></li>
+      <li><a href="#exploit">Exploitation</a></li>
+      <li><a href="#traffic">Traffic Analysis</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#report">Reports</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <article class="markdown-body">
+
+<!-- ==================== TOC ==================== -->
+<div class="toc">
+  <h2>Quick Jump</h2>
+  <ul>
+    <li><a href="#web-enum">Web Enumeration Overview</a></li>
+    <li><a href="#banner">Banner Grabbing</a></li>
+    <li><a href="#dirbust">Directory & File Busting</a></li>
+    <li><a href="#techstack">Tech-Stack Fingerprinting</a></li>
+    <li><a href="#spider">Spidering & Crawling</a></li>
+    <li><a href="#param">Parameter Discovery</a></li>
+    <li><a href="#automation">Automation Script</a></li>
+  </ul>
+</div>
+
+<!-- ==================== WEB ENUM OVERVIEW ==================== -->
+<h2 id="web-enum">Web Enumeration – The First Blood</h2>
+
+<p><strong>Goal:</strong> Discover hidden endpoints, technologies, misconfigurations, and potential entry points on any HTTP/HTTPS service.</p>
+
+<table>
+  <tr><th>Technique</th><th>Tool</th><th>Command Example</th></tr>
+  <tr><td>Banner Grab</td><td><code>curl</code>, <code>netcat</code></td><td><code>curl -I https://target.com</code></td></tr>
+  <tr><td>Directory Bust</td><td><code>gobuster</code>, <code>dirsearch</code></td><td><code>gobuster dir -u https://target.com -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt</code></td></tr>
+  <tr><td>Tech Stack</td><td><code>whatweb</code>, <code>wappalyzer</code></td><td><code>whatweb -a 3 https://target.com</code></td></tr>
+  <tr><td>Spider</td><td><code>wget --spider</code>, <code>ffuf</code></td><td><code>wget --spider -r -l 2 https://target.com</code></td></tr>
+  <tr><td>Parameter Fuzz</td><td><code>arjun</code>, <code>ffuf</code></td><td><code>arjun -u https://target.com/search -m GET</code></td></tr>
+</table>
+
+<hr>
+
+<!-- ==================== BANNER GRABBING ==================== -->
+<h2 id="banner">1. Banner Grabbing – Service Confession</h2>
+
+```bash
+# HTTP
+curl -I https://target.com
+
+# HTTPS via openssl
+echo -e "HEAD / HTTP/1.0\r\n\r\n" | openssl s_client -connect target.com:443 -quiet
